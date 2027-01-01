@@ -1,0 +1,325 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Chalk · The Art of Being a Longhair Cat</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171623;color:#f6edf6;font:14px system-ui;display:grid;grid-template-columns:1fr 350px}main{height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,var(--sky,#63587e),#161629 83%)}canvas{width:100%;height:100%;touch-action:none;cursor:grab}header,footer{position:absolute;left:5%;right:5%;pointer-events:none}header{top:5%}footer{bottom:4%;text-align:center}small,h3{font:11px monospace;letter-spacing:2px;color:#bceae1;text-transform:uppercase}h1{font:normal 50px Georgia;margin:6px 0}h2{font:normal 27px Georgia;margin:0 0 16px}aside{height:100dvh;overflow:auto;padding:27px 22px;border-left:1px solid #ffffff20}button,select{pointer-events:auto;color:inherit;border:1px solid #ffffff2b;background:#272538;border-radius:9px;padding:9px 11px;font:inherit;cursor:pointer}button:hover,button.on{background:#f0cce1;color:#30273a}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}nav>*{flex:auto}label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}input{accent-color:#ecc3df;max-width:43%}input[type=color]{border:0;background:none;width:60px}output{font:12px monospace;color:#badedb}details{border-top:1px solid #ffffff21;padding:15px 0}summary{cursor:pointer;font-weight:600}p{color:#bfb8cf;line-height:1.5;font-size:13px}footer button{background:#1b192dd9}footer p{color:white;text-shadow:0 1px 4px #151022} @media(max-width:760px){body{display:block}main{height:56dvh;position:sticky;top:0;z-index:2}aside{height:auto}h1{font-size:30px}header small{font-size:9px}footer{bottom:1%}footer p{margin:5px}button{padding:7px}}
+.status{padding:12px 13px;border:1px solid #a6dfd440;border-radius:8px;background:#a6dfd40a}.status strong{font-size:15px}.dot{display:inline-block;width:7px;height:7px;background:#9de1ce;border-radius:50%;margin-right:7px}.status small{display:block;text-transform:none;letter-spacing:0;margin-top:6px;color:#bfb8cf}.m-controls{border-top:1px solid #fff2;border-bottom:1px solid #fff2}.m-controls label{margin:10px 0}aside{width:100%}button{min-height:37px}nav#behaviors{display:grid;grid-template-columns:repeat(3,1fr)}nav#behaviors button{font-size:12px;padding:9px 5px}.appearance{margin-top:18px}footer p{font-size:13px}header h1{font-size:clamp(30px,4vw,50px)}
+nav#wonders{display:grid;grid-template-columns:repeat(2,1fr)}nav#wonders button{font-size:12px;padding:9px 6px}nav#wonders button.on{background:#d9ccff;color:#282240}.wonders{margin:14px 0 2px;padding-top:12px;border-top:1px solid #ffffff21}.hint{font-size:12px;color:#bfb8cf;margin:6px 0 2px}.guide{margin-top:10px}.guide p{font-size:12px}</style>
+<main><canvas></canvas><header><small>AngelMech　/　CG–FEL01C</small><h1>Chalk</h1><span>The Art of Being a Longhair Cat</span></header><footer><p id="note">Drag to orbit · Scroll to zoom</p><button onclick="view(0,1)">Front</button> <button onclick="view(1.57,1)">Profile</button> <button onclick="view(1.3,1.6,false,.03)">Snout</button> <button onclick="view(0,1.7)">Face</button> <button onclick="view(-.6,.58,true)">Room</button> <button onclick="spin=!spin">Orbit</button></footer></main>
+<aside><h2>Movement laboratory</h2>
+<div class="status"><span class="dot"></span><strong id="activity">Sitting</strong><small id="reason">Listening to the room.</small></div>
+<nav id="behaviors"></nav>
+<div class="m-controls"><label>Speed <input type="range" id="rate" min=".2" max="1.7" step=".05" value="1.7"><output id="rateOut">1.7×</output></label>
+<label>Spine flex <input type="range" id="flex" min="0" max="1.4" step=".05" value=".75"><output id="flexOut">75%</output></label>
+<nav><button id="pause" onclick="pauseMotion()">Pause</button><button onclick="stepFrame()">Step</button><button id="rig" onclick="showRig=!showRig;this.classList.toggle('on',showRig)">Joint view</button></nav></div>
+<section class="wonders" aria-label="Supernatural moments"><h3>Supernatural moments</h3><nav id="wonders"></nav><p class="hint" id="wonderHint">Moon Gaze, Spirit Run, Star Pounce and Phase Walk each change how Chalk moves and glows.</p></section>
+<h3>At home</h3><nav id="destinations"></nav><nav><button onclick="offerHand()">Offer hand</button><button onclick="playToy()">Wiggle toy</button><button onclick="startAuto()">Let Chalk choose</button></nav><p>He may approach, watch, or leave. The hand and toy are invitations.</p>
+<details class="appearance"><summary>Appearance &amp; recognition</summary><nav id="presets"></nav><nav><button onclick="restore()">Your kitten</button><button onclick="S['Look left / right']=S['Look left / right']===48?0:48;controls()">Turn head</button></nav><label>Light<select id="light"><option>Moonlight</option><option>Tide Mint</option><option>Workshop</option><option>Guava</option><option>Studio</option></select></label>
+<h3>Recognition</h3><nav id="moments"></nav><p>Choose a memory to replay its effect. The eyes return to rest after five seconds.</p>
+<div id="panel"></div></details>
+<details class="guide"><summary>What is new in FEL01C</summary><p>Nose lift and Snout forward shape a real muzzle. New eye shapes are Almond, Doe, Sleepy, Fox and Wide. Coat length grows the cheek ruff, ear furnishings, belly skirt, leg and paw feathers, and tail plume. Supernatural moments add Moon Gaze, Spirit Run, Star Pounce and Phase Walk. Old FEL01A and FEL01B design files still import.</p></details>
+<nav><button id="save">Export design</button><button onclick="file.click()">Import</button><button onclick="restore();clearWonder();activate('Sit','Listening to the room.')">Reset</button></nav><input hidden type=file id=file accept=".json"><p id="msg"></p></aside>
+<script>
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),{sin,cos,PI,abs,max,min}=Math;
+let yaw=-.38,pitch=.12,zoom=1,spin=false,start=-10,mode=0,S={},variant=1,wide=false;
+const types=['Ink bead','Seafoam','Opal ring','Slit','Round kitten','Star pupil','Eclipse','Odd eyes','Crescent','Almond','Doe','Sleepy','Fox','Wide'],groups=[
+['Posture & face',['Head lift',38,-18,65],['Head width',105,76,132],['Head forward',8,-22,65],['Chin tilt',7,-18,30],['Look left / right',0,-70,70],['Nose',['Button','Heart','Triangle','Oval','Tiny dot']],['Nose lift',16,-8,38],['Snout forward',32,0,80],['Nose size',100,55,155],['Nose pink','#df879f'],['Cheek fluff',80]],
+['Eyes',['Eye shape',types],['Iris','#88d8c6'],['Eye size',100,75,125],['Eye lift',0,-18,24],['Spacing',100,82,116],['Eye tilt',0,-24,24],['Eyelid',0,0,65],['Pupil',65,15,95],['Iris ring',72],['Catchlight',85]],
+['Spectral effects',['Fur light',52],['Whisker light',70],['Pulse',80],['Double body',35],['Shadow drift',62],['Motes',45],['Hold peak',false]],
+['Coat & longhair',['Ivory','#fff7e9'],['Head',100,85,112],['Cheeks',80],['Chest',85],['Coat length',62,0,100],['Ear height',100,75,130],['Whiskers',100,40,140],['Body width',100,80,120]],
+['Tail & motion',['Length',121,70,150],['Fullness',82,30,110],['Wave',65],['Speed',50],['Breathing',55],['Pause motion',false]]];
+function preset(i){variant=i;for(let [, ...rows] of groups)for(let [k,v] of rows)S[k]=Array.isArray(v)?v[1]:v;Object.assign(S,[
+ {Cheeks:35,Chest:40,Head:110,'Eye shape':'Ink bead','Coat length':38},
+ {Cheeks:80,Chest:72,Head:104,'Eye shape':'Doe','Eye lift':4,'Eye tilt':2,'Snout forward':34,'Coat length':88,'Fullness':88},
+ {Head:90,'Body width':85,Cheeks:55,'Ear height':115,'Eye shape':'Fox',Fullness:63,'Coat length':56,'Snout forward':38},
+ {Head:106,'Eye shape':'Almond','Eye tilt':9,'Eye lift':8,'Nose lift':19,'Snout forward':46,'Coat length':96,'Fullness':94,'Length':136,'Cheeks':76,'Chest':86,Iris:'#b8a6ff',Ivory:'#f1e8ff'}
+][i]||{});controls()}
+function restore(){preset(0);Object.assign(S,{"Head lift": 65, "Head width": 105, "Head forward": 8, "Chin tilt": 2, "Look left / right": -18, "Nose": "Heart", "Nose lift": 7, "Snout forward": 38, "Nose size": 82, "Nose pink": "#df879f", "Cheek fluff": 76, "Eye shape": "Almond", "Iris": "#5cdeff", "Eye size": 110, "Eye lift": 6, "Spacing": 106, "Eye tilt": 4, "Eyelid": 0, "Pupil": 87, "Iris ring": 23, "Catchlight": 65, "Fur light": 100, "Whisker light": 100, "Pulse": 100, "Double body": 100, "Shadow drift": 100, "Motes": 100, "Hold peak": true, "Ivory": "#f8edfd", "Head": 110, "Cheeks": 97, "Chest": 100, "Coat length": 100, "Ear height": 117, "Whiskers": 49, "Body width": 111, "Length": 150, "Fullness": 61, "Wave": 50, "Speed": 100, "Breathing": 66, "Pause motion": false});light.selectedIndex=0;rate.value=1.7;flex.value=.75;updateSliders();controls();view(-.53,1)}
+function controls(){panel.innerHTML='';[...presets.children].forEach((b,i)=>b.classList.toggle('on',i===variant));for(let [name,...rows] of groups){let d=document.createElement('details');d.open=name==='Posture & face';d.innerHTML='<summary>'+name+'</summary>';panel.append(d);for(let [k,v,a=0,b=100] of rows){let l=document.createElement('label');l.textContent=k;let el=document.createElement(Array.isArray(v)?'select':'input'),out=document.createElement('output');if(Array.isArray(v))v.forEach(x=>el.add(new Option(x,x)));else el.type=typeof v==='boolean'?'checkbox':typeof v==='string'?'color':'range';if(el.type==='range'){el.min=a;el.max=b;out.textContent=S[k];l.append(out)}el.value=S[k];el.checked=!!S[k];el.oninput=()=>{S[k]=el.type==='range'?+el.value:el.type==='checkbox'?el.checked:el.value;out.textContent=S[k]};l.append(el);d.append(l)}}}
+function buttons(el,arr,fn){arr.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>fn(i);el.append(b)})}
+let baseDesign={};
+buttons(presets,['Porcelain','Cashmere','Silken','Moonveil'],preset);restore();baseDesign={...S};
+const WONDERS={
+ 'Moon Gaze':{clip:'Sit',duration:5,color:'#cfe0ff',note:'a slow orbit of moon-motes',desc:'Chalk sits still while moon-motes circle him.'},
+ 'Spirit Run':{clip:'Run',duration:6,color:'#9dffe6',note:'a bright run with trailing echoes',desc:'Chalk runs a glowing circuit and leaves afterimages.'},
+ 'Star Pounce':{clip:'Pounce',duration:2.6,color:'#ffe3a3',note:'a spring that scatters star sparks',desc:'Chalk springs and star sparks scatter from his paws.'},
+ 'Phase Walk':{clip:'Walk',duration:5,color:'#d7b8ff',note:'a soft walk between two places',desc:'Chalk walks with a violet echo following him.'}
+};
+buttons($('#wonders'),Object.keys(WONDERS),i=>startWonder(Object.keys(WONDERS)[i]));
+buttons(moments,['Rest','Fiji','Plants','Lance’s cloth'],i=>{clearWonder();start=performance.now()/1000;mode=i});
+function view(y,z,room=false,p=room?.47:.09){yaw=y;zoom=z;pitch=p;spin=false;wide=room}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);spin=false};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.01;pitch=max(-.45,min(.95,pitch+e.movementY*.01))}};cv.onwheel=e=>{e.preventDefault();zoom=max(.46,min(2.35,zoom-e.deltaY*.001))};
+save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({lab:'CG-FEL01C',variant,S,lighting:light.selectedIndex,motion:{speed:+rate.value,spineFlex:+flex.value}},null,2)],{type:'application/json'}));a.download='Chalk-CG-FEL01C.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+file.onchange=async()=>{try{let j=JSON.parse(await file.files[0].text());if(!j||!j.S||typeof j.S!=='object')throw Error();let added=0;for(let [, ...rows] of groups)for(let [k,v,a=0,b=100] of rows){if(!(k in j.S)){j.S[k]=baseDesign[k];added++}let x=j.S[k];if(!(Array.isArray(v)?v.includes(x):typeof v==='number'?Number.isFinite(x)&&x>=a&&x<=b:typeof v==='boolean'?typeof x==='boolean':/^#[a-f0-9]{6}$/i.test(x)))throw Error()}S=j.S;variant=max(0,min(presets.children.length-1,Math.round(+j.variant||0)));light.selectedIndex=max(0,min(4,Math.round(+j.lighting||0)));if(j.motion){rate.value=clamp(+j.motion.speed||1,.2,1.7);flex.value=clamp(j.motion.spineFlex??1,0,1.4);updateSliders()}controls();clearWonder();auto=false;target=null;activate('Sit','Looking over the loaded design.');msg.textContent='Design loaded'+(added?' · new controls use your kitten defaults':'');view(-.53,1)}catch{msg.textContent='Choose a Chalk design JSON file.'}file.value=''}
+const clamp=(v,a,b)=>max(a,min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)}, blend=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t)), TAU=PI*2;
+let clock=0,clip='Sit',elapsed=0,fromPose=null,paused=false,stepBudget=0,showRig=false,auto=false,heading=0,pos=[0,0],target=null,afterArrival='',destination='',cycle=0,autoAt=5,turning=0,travel=0,wonder=null,wonderElapsed=0,wonderDuration=0;
+const anchors={'Folded cloth':[-2.75,-2.2],'Window':[-2.75,2.0],'Fiji':[2.7,-1.8],'Toy':[2.6,2.1]};
+const restPoints=['Folded cloth','Window','Toy','Fiji'];
+const clips=['Sit','Stand','Walk','Run','Pounce','Jump','Stretch','Groom','Sleep','Sniff','Rub','Zoomies'];
+function updateSliders(){rateOut.textContent=(+rate.value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';flexOut.textContent=Math.round(+flex.value*100)+'%'}
+rate.oninput=flex.oninput=updateSliders;updateSliders();
+function activate(name,description){let old=sampleMotion();clip=name;elapsed=0;fromPose=old;activity.textContent=name;reason.textContent=description||({'Sit':'Resting and listening.','Stand':'Watching the room.','Walk':'Four-beat walking gait.','Run':'Gathering and extending the spine.','Pounce':'A short playful spring.','Jump':'Crouch, lift, land and settle.','Stretch':'Front paws reach while the hips stay high.','Groom':'Lifts a paw and draws it toward his face.','Sleep':'Settles onto his side with his tail around him.','Sniff':'Examines something at his own pace.','Rub':'Offers a voluntary cheek rub.','Zoomies':'A quick looping run.'}[name]);[...behaviors.children].forEach(b=>b.classList.toggle('on',b.dataset.clip===clip))}
+function markWonders(){[...$('#wonders').children].forEach(b=>b.classList.toggle('on',!!wonder&&b.textContent===wonder.name))}
+function clearWonder(){if(!wonder)return;wonder=null;markWonders()}
+function startWonder(name,keepAuto=false){
+ const w=WONDERS[name];if(!w)return;if(!keepAuto)auto=false;target=null;mode=0;start=-10;
+ wonder={name,...w};wonderElapsed=0;wonderDuration=w.duration;activate(w.clip,w.desc);note.textContent=name+' · '+w.note;
+ if(name==='Moon Gaze')view(-.25,.95);else if(name==='Spirit Run')view(-.55,.64,true);else if(name==='Star Pounce')view(.72,.82);else view(-.45,.72,true);
+ markWonders();
+}
+function manual(name){auto=false;target=null;clearWonder();activate(name);if(['Walk','Run','Zoomies'].includes(name)){view(1.08,.96);if(name==='Zoomies')view(-.55,.64,true)}}
+for(let n of clips){let b=document.createElement('button');b.textContent=n;b.dataset.clip=n;b.onclick=()=>manual(n);behaviors.append(b)}
+for(let n of Object.keys(anchors)){let b=document.createElement('button');b.textContent=n;b.onclick=()=>go(n,n==='Folded cloth'?'Sleep':n==='Window'?'Sit':n==='Toy'?'Sniff':'Sit');destinations.append(b)}
+function go(n,onArrival){auto=false;target=anchors[n].slice();destination=n;afterArrival=onArrival;clearWonder();activate('Walk','Heading to '+n.toLowerCase()+'.');view(-.45,.72,true)}
+function offerHand(){const nearby=Math.hypot(pos[0]-anchors.Fiji[0],pos[1]-anchors.Fiji[1])<1.8;clearWonder();cycle++;if(cycle%3===0){auto=false;target=null;activate('Sit','He hears Fiji and decides to stay where he is.');return}go('Fiji',cycle%3===1?'Sniff':'Rub');if(nearby){target=null;activate(afterArrival,afterArrival==='Rub'?'Chalk chooses to rub his cheek against her hand.':'Chalk sniffs, then may settle.');}}
+function playToy(){go('Toy','Pounce')}
+function startAuto(){auto=true;target=null;clearWonder();activate('Sit','Chalk chooses his own routine, with a wonder now and then.');autoAt=clock+2;view(-.48,.72,true)}
+function pauseMotion(){paused=!paused;pause.textContent=paused?'Resume':'Pause'}
+function stepFrame(){if(!paused)pauseMotion();stepBudget+=1/24;}
+function sampleMotion(){
+  let p=rawPose(clip,elapsed);if(fromPose&&elapsed<.34){let u=ease(elapsed/.34),r={};for(let k of ['rear','mid','front','head','feet','roll']){r[k]=k==='feet'?p[k].map((v,i)=>blend(fromPose[k][i],v,u)):blend(fromPose[k],p[k],u)}for(let k of ['seated','tilt','look','jump','curl','tail','side'])r[k]=lerp(fromPose[k],p[k],u);return r}return p;
+}
+function rawPose(kind,a){
+ const sit=kind==='Sit'||kind==='Groom'||kind==='Rub',sleep=kind==='Sleep',walking=kind==='Walk',running=kind==='Run'||kind==='Zoomies',jumping=kind==='Jump'||kind==='Pounce',stretch=kind==='Stretch',sniff=kind==='Sniff',groom=kind==='Groom';
+ const ph=a*TAU*(walking?1.35:2.15),f=+flex.value,runF=running?sin(ph)*.30*f:0,arch=running?sin(ph)*.20*f:walking?cos(ph*2)*.035*f:0;
+ let rear=[0,sit?.67:1.13+arch,-.99+runF],mid=[0,sit?1.17:1.28+arch*1.7,-.29],front=[0,sit?1.65:1.36-arch,sit?.22:.77-runF],head=[0,sit?2.53+S['Head lift']/100:2.33+S['Head lift']/380,sit?S['Head forward']/100:1.30+S['Head forward']/100-runF],tilt=sit?0:-.05,look=0,jump=0,curl=0,tail=.55,side=0;
+ if(running){head[1]+=-arch*.7;head[2]+=.12;tilt=-.12;tail=.8}
+ if(walking){head[1]+=cos(ph*2)*.026;tail=.7}
+ if(stretch){let u=sin(PI*clamp(a/3.8,0,1))**.65;front[1]-=.62*u;front[2]+=.37*u;mid[1]-=.27*u;head[1]-=.62*u;head[2]+=.63*u;tilt=-.14*u;tail=.94}
+ if(sniff){let u=ease(a/.6);head[1]-=.52*u;head[2]+=.27*u;tilt=-.30*u;look=.22*sin(a*2)}
+ if(groom){let u=ease(a/.5);head[1]-=.52*u;head[2]+=.33*u;tilt=-.38*u;look=.27*sin(a*3);tail=.25}
+ if(kind==='Rub'){look=.58*sin(a*1.8);head[0]=.24*sin(a*1.8);tilt=-.05;tail=.96}
+ if(sleep){rear=[.03,.42,-.62];mid=[-.16,.40,-.02];front=[-.12,.46,.53];head=[.36,1.03,.65];look=.45;tilt=-.36;curl=1;tail=.1}
+ if(jumping){
+   let u=clamp(a/(kind==='Pounce'?1.35:1.65),0,1),crouch=u<.25?sin(u/.25*PI):u>.76?sin((u-.76)/.24*PI)*.7:0,air=clamp((u-.25)/.51,0,1),arcs=sin(PI*air);
+   jump=arcs*(kind==='Pounce'?.64:1.11);rear[1]-=.35*crouch;front[1]-=.37*crouch;mid[1]-=.28*crouch;head[1]-=.44*crouch;front[2]+=.26*arcs;rear[2]-=.25*arcs;head[2]+=.23*arcs;head[1]+=.09*arcs;tilt=-.24*arcs;tail=.85;
+ }
+ let feet=[],roll=[];for(let i=0;i<4;i++){
+  let fore=i<2,s=(i%2?1:-1),baseZ=fore?front[2]+.13:rear[2]+.04,x=s*(fore?.33:.45),y=0,z=baseZ,rot=0;
+  if(sit){z=fore?.62:-.49;x=s*(fore?.32:.58)}
+  if(sleep){x=fore?s*.21+.28:s*.27+.15;z=fore?.68:-.22;y=.025;rot=.2}
+  if(running||walking){let phase=((a*(walking?1.35:2.15)+(walking?[0,.5,.75,.25]:[0,.13,.48,.60])[i])%1+1)%1,stance=walking?.65:.43,span=walking?.68:1.12;
+    if(phase<stance){z=baseZ+span*(.5-phase/stance);y=0}else{let u=(phase-stance)/(1-stance);z=baseZ+span*(ease(u)-.5);y=sin(PI*u)*(walking?.29:.52);rot=sin(PI*u)*.65;}
+  }
+  if(jumping){let u=clamp(a/(kind==='Pounce'?1.35:1.65),0,1),arcs=sin(PI*clamp((u-.25)/.51,0,1));y=arcs*(fore?.34:.45);z+=arcs*(fore?.60:-.17);rot=.66*arcs}
+  if(stretch&&fore)z+=.69*sin(PI*clamp(a/3.8,0,1));
+  if(groom&&i===1){let u=ease(a/.55);y=u*(1.27+.06*sin(a*8));z=.82+.35*u;rot=-1.0*u}
+  if(kind==='Rub'&&fore)x+=.04*sin(a*1.8);
+  feet.push([x,y,z]);roll.push(rot);
+ }
+ return {rear,mid,front,head,feet,roll,seated:sit?1:0,tilt,look,jump,curl,tail,side};
+}
+function updateMotion(dt){
+ let d=paused?min(stepBudget,dt):dt*+rate.value;if(paused)stepBudget=max(0,stepBudget-d);if(!d||S['Pause motion'])return;
+ clock+=d;elapsed+=d;
+ if(wonder){wonderElapsed+=d;if(wonderElapsed>=wonderDuration){const ended=wonder;wonder=null;markWonders();if((ended.name==='Spirit Run'&&['Run','Zoomies'].includes(clip))||(ended.name==='Phase Walk'&&clip==='Walk')||(ended.name==='Star Pounce'&&clip==='Pounce'))activate('Stand','The wonder settles.');else if(ended.name==='Moon Gaze'&&clip==='Sit')reason.textContent='Listening to the room.';}}
+ let speed=clip==='Walk'?1.35:clip==='Run'?3.15:clip==='Zoomies'?4.0:0;
+ if(target){let dx=target[0]-pos[0],dz=target[1]-pos[1],dist=Math.hypot(dx,dz);if(dist<.14){pos=target;target=null;activate(afterArrival,'Arrived at his chosen spot.');if(destination==='Fiji'||destination==='Window'||destination==='Folded cloth'){mode=destination==='Fiji'?1:destination==='Window'?2:3;start=performance.now()/1000}autoAt=clock+(afterArrival==='Sleep'?9:5)}else{let want=Math.atan2(dx,dz),delta=Math.atan2(sin(want-heading),cos(want-heading));heading+=clamp(delta,-d*4,d*4);let move=min(dist,1.35*d);pos[0]+=dx/dist*move;pos[1]+=dz/dist*move;travel+=move}}
+ else if(speed){let r=clip==='Zoomies'?2.75:2.5;let u=d*speed/r;turning+=u;let hx=sin(turning),hz=cos(turning);let vx=hz*speed*d,vz=-hx*speed*d;heading=Math.atan2(vx,vz);pos[0]+=vx;pos[1]+=vz;if(Math.hypot(...pos)>3.45){pos[0]*=.96;pos[1]*=.96;}travel+=Math.hypot(vx,vz)}
+ else if((clip==='Jump'||clip==='Pounce')&&elapsed>.27&&elapsed<1.16){let move=(clip==='Jump'?.85:.65)*d;pos[0]+=sin(heading)*move;pos[1]+=cos(heading)*move;if(Math.hypot(...pos)>3.5){pos[0]*=.96;pos[1]*=.96}}
+ if(clip==='Jump'&&elapsed>1.7||clip==='Pounce'&&elapsed>1.4&&wonder?.name!=='Star Pounce'||clip==='Stretch'&&elapsed>4)activate('Stand','Ready to investigate again.');
+ if(auto&& !target&&!wonder&&clock>autoAt){cycle++;if(cycle%4===3){startWonder(['Moon Gaze','Phase Walk','Spirit Run'][Math.floor(cycle/4)%3],true);autoAt=clock+wonderDuration+2;return}let k=restPoints[cycle%restPoints.length];go(k,k==='Folded cloth'?'Sleep':k==='Toy'?'Pounce':k==='Window'?'Sit':'Rub');auto=true;autoAt=clock+50}
+}
+let t=0,last=0;const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,u)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')+')';
+function draw(ms){requestAnimationFrame(draw);let now=ms/1000,dt=min(.05,now-last);if(dt<.025)return;last=now;updateMotion(dt);t=clock;if(spin)yaw+=dt*.35;
+let w=cv.clientWidth,h=cv.clientHeight,d=min(devicePixelRatio,1.6);if(cv.width!==Math.floor(w*d)||cv.height!==Math.floor(h*d)){cv.width=w*d;cv.height=h*d}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+let K=min(w/(wide?9.2:6.8),h/(wide?5.6:5.9))*zoom,cy=h*.52+K*min(1.32,max(0,zoom-1)*1.43),cx=w*.5,li=light.selectedIndex,lit=['#c5cdff','#94ffe0','#ffd097','#ffacd4','#fffafa'][li],F=k=>S[k]/100,age=now-start,r=mode?(S['Hold peak']?1:sin(PI*min(1,age/5))**2):0;
+const wonderName=wonder?wonder.name:'',wonderT=wonder?clamp(wonderElapsed/wonderDuration,0,1):0,wonderEnvelope=wonder?(wonderName==='Star Pounce'?clamp(1-wonderT,0,1)**.7:clamp(min(wonderElapsed/.35,(wonderDuration-wonderElapsed)/.55,1),0,1)):0;
+const accent=wonder?wonder.color:['#ede3ff','#ffbadc','#83ffe2','#ffdaab'][mode],P=max(r*F('Pulse'),wonder?wonderEnvelope*(wonderName==='Moon Gaze'?.9:.72):0),fur=rgb(S.Ivory),shade=rgb(['#938cb6','#659fa8','#bc8491','#ae719f','#a39bad'][li]);
+cv.parentNode.style.setProperty('--sky',['#63587e','#306e73','#93604b','#894265','#858799'][li]);note.textContent=wonder?wonder.name+' · '+wonder.note:r>.002?['','Fiji · A slow blink','Plants · Following the light','Lance’s cloth · A lingering outline'][mode]:(wide?'Room view · Drag to orbit':'Drag to orbit · Scroll to zoom');
+let Q=[],pose=sampleMotion(),H=F('Head');
+if(wonder){if(wonderName==='Moon Gaze'){pose.tilt+=.20*wonderEnvelope;pose.look+=.12*sin(t*.7)*wonderEnvelope}else if(wonderName==='Phase Walk')pose.tilt+=.025*sin(t*3)*wonderEnvelope;else if(wonderName==='Star Pounce')pose.tilt-=.06*wonderEnvelope}
+let turn=S["Look left / right"]*PI/180*(pose.seated*.8+.2)+pose.look+P*[0,.08,-.29,.22][mode]+.036*sin(t*.8),rootY=pose.jump;
+let camX=wide?0:pos[0],camZ=wide?0:pos[1],cameraYaw=wide?yaw:yaw-heading;
+function proj([x,y,z]){x-=camX;z-=camZ;let a=x*cos(cameraYaw)+z*sin(cameraYaw),b=z*cos(cameraYaw)-x*sin(cameraYaw);return [cx+a*K,cy-K*((y-1.75)*cos(pitch)-b*sin(pitch)),b*cos(pitch)+(y-1.75)*sin(pitch)]}
+function star(x,y,r,col,a=1){a=clamp(a,0,1);c.save();c.fillStyle=col;c.globalAlpha=a*.28;c.beginPath();c.arc(x,y,r*1.15,0,TAU);c.fill();c.globalAlpha=a;c.beginPath();for(let j=0;j<8;j++){let ang=j*PI/4,rr=j%2?r*.32:r;c.lineTo(x+rr*cos(ang),y+rr*sin(ang))}c.closePath();c.fill();c.restore()}
+function wonderFloor(){
+ if(!wonder)return;const alpha=wonderEnvelope;if(alpha<.01)return;
+ const base=wonderName==='Spirit Run'?1.35:wonderName==='Moon Gaze'?1.05:1.25,spin=t*(wonderName==='Spirit Run'?1.6:.55),col=wonder.color;
+ for(let ring=0;ring<2;ring++){
+  c.save();c.globalAlpha=alpha*(ring?.34:.55);c.strokeStyle=col;c.lineWidth=max(1,K*.014);c.beginPath();
+  for(let i=0;i<=48;i++){let a=i/48*TAU+spin*(ring?-1:1),rr=(base+ring*.22)*(wonderName==='Star Pounce'?.55+wonderT*.7:1),q=proj([pos[0]+cos(a)*rr,.03+ring*.04,pos[1]+sin(a)*rr]);if(i===0)c.moveTo(q[0],q[1]);else c.lineTo(q[0],q[1])}
+  c.closePath();c.stroke();c.restore();
+ }
+ for(let i=0;i<10;i++){let a=i/10*TAU-spin*.7,rr=base*(wonderName==='Star Pounce'?.4+wonderT*1.3:1.06),q=proj([pos[0]+cos(a)*rr,.06+.06*sin(t*2+i),pos[1]+sin(a)*rr]);star(q[0],q[1],K*(.045+.018*sin(i*3+t*3)),col,alpha*(.55+.45*sin(i*2+t*4)));}
+}
+let world=(x,y,z)=>[pos[0]+x*cos(heading)+z*sin(heading),y+rootY,pos[1]+z*cos(heading)-x*sin(heading)],body=world;
+let head=(x,y,z)=>{x*=F('Head width');let a=S['Chin tilt']*PI/180+pose.tilt,b=z*cos(a)-y*sin(a);return world(pose.head[0]+H*(x*cos(turn)+b*sin(turn)),pose.head[1]+H*(y*cos(a)+z*sin(a)),pose.head[2]+H*(b*cos(turn)-x*sin(turn)))};
+function poly(pts,col,gl=0,bias=0){let p=pts.map(proj);Q.push([p.reduce((s,v)=>s+v[2],0)/p.length+bias,()=>{c.beginPath();p.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=c.strokeStyle=col;c.lineWidth=.55;if(gl){c.shadowColor=lit;c.shadowBlur=gl*10}c.fill();c.stroke();c.shadowBlur=0}])}
+function ball(fn,x,y,z,a,b,e,color,n=10,m=7){let row;for(let i=0;i<=m;i++){let lat=PI*(i/m-.5),u=cos(lat),v=sin(lat),next=[];for(let j=0;j<n;j++){let q=j*2*PI/n;next.push(fn(x+a*u*sin(q),y+b*v,z+e*u*cos(q)))}if(row)for(let j=0;j<n;j++){let k=(j+1)%n,L=.54+.28*sin(lat-.2)+.18*cos((j+.5)*2*PI/n+.65)*u;poly([row[j],row[k],next[k],next[j]],color||mix(shade,fur,min(1,L+.13)))}row=next}}
+function tuft(fn,x,y,z,dx,dy,dz,b){let tip=fn(x+dx,y+dy,z+dz),a=fn(x-b,y,z),e=fn(x+b,y,z),mid=fn(x+dx*.45,y+dy*.47,z+dz*.43+b*.72);poly([a,e,mid],mix(shade,fur,.86));poly([a,mid,tip],mix(shade,fur,.69));poly([e,mid,tip],mix(fur,rgb(lit),.25),F('Fur light')*.65+P*.5);poly([a,e,tip],mix(shade,fur,.52),0,-.04)}
+function ellipse(x,y,a,b,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,0,0,PI*2);c.fill()}
+const eyeRules={
+ 'Almond':{rx:1.08,ry:.7,tilt:.14,iris:.86,pupil:1},
+ 'Doe':{rx:.98,ry:1.08,tilt:-.03,iris:.9,pupil:1.08},
+ 'Sleepy':{rx:1.02,ry:.9,tilt:.02,iris:.87,pupil:.82,lid:.42},
+ 'Fox':{rx:1.12,ry:.62,tilt:.24,iris:.88,slit:true},
+ 'Wide':{rx:1.04,ry:1.1,tilt:0,iris:.64,pupil:.5,sclera:true},
+ 'Ink bead':{rx:1,ry:1,iris:.89}
+};
+function paintEye(x,y,B,front,blink,type,s,P,accent,irisColor,shade,fur){
+ const rule=eyeRules[type]||{rx:1,ry:1,iris:.89},ink='#292335',rx=rule.rx,ry=rule.ry,rot=-s*((rule.tilt||0)+S['Eye tilt']*PI/180),iris=s===1&&type==='Odd eyes'?'#edb288':irisColor,cover=clamp(max(rule.lid||0,F('Eyelid')*.62),0,.86),yl=-ry+ry*2*cover;
+ c.save();c.translate(x,y);c.scale(B*min(1,front*1.23),B*(1.13-blink));c.rotate(rot);
+ ellipse(0,0,rx,ry,ink);
+ c.save();c.beginPath();c.ellipse(0,0,rx,ry,0,0,TAU);c.clip();
+ const bead=type==='Ink bead'&&P<=.08,cr=min(rx,ry);
+ if(!bead){
+  if(rule.sclera)ellipse(0,0,rx*.97,ry*.97,'#f8f1ff');else ellipse(0,0,rx*.97,ry*.97,ink);
+  const ir=cr*rule.iris,g=c.createLinearGradient(0,-ir,0,ir);
+  g.addColorStop(0,'#413954');g.addColorStop(.63,iris);g.addColorStop(1,accent);
+  ellipse(0,0,ir,ir,g);
+  let px,py;
+  if(type==='Slit'||rule.slit){px=ir*.17;py=ir*.88}
+  else if(type==='Round kitten'){px=ir*.79;py=px}
+  else {px=clamp(F('Pupil')*(rule.pupil||1),.12,.95)*ir;py=rule.sclera?px*.95:ir*.81}
+  ellipse(0,0,px,py,ink);
+  if(type==='Opal ring'||type==='Eclipse'||P>.05){
+   c.globalAlpha=min(1,F('Iris ring')*(P*1.5+(type==='Opal ring'||type==='Eclipse'?.85:0)));
+   c.strokeStyle=accent;c.lineWidth=max(.05,ir*.08);c.beginPath();c.arc(0,0,ir*.86,0,TAU);c.stroke();c.globalAlpha=1;
+  }
+  if(type==='Star pupil'){
+   c.fillStyle=accent;c.beginPath();
+   for(let j=0;j<8;j++){let a=j*PI/4,f=(j%2?.13:.57)*ir;c.lineTo(f*cos(a),f*sin(a))}
+   c.fill();
+  }
+  if(type==='Crescent'){ellipse(.08*ir,0,.49*ir,.55*ir,accent);ellipse(-.06*ir,-.08*ir,.49*ir,.55*ir,ink)}
+  if(type==='Eclipse'){ellipse(0,-ir*.66,ir*.93,ir*.68,'#1c1729');ellipse(0,-ir*.58,ir*.66,ir*.46,accent)}
+  c.globalAlpha=F('Catchlight');ellipse(-.27*rx,-.34*ry,cr*.205,cr*.19,'white');ellipse(.31*rx,.30*ry,cr*.081,cr*.09,'white');c.globalAlpha=1;
+ }else{
+  c.globalAlpha=min(1,F('Catchlight')*(.55+P*8));ellipse(-.27*rx,-.34*ry,cr*.2,cr*.18,'white');c.globalAlpha=1;
+ }
+ if(cover>.01){
+  c.beginPath();c.moveTo(-rx*1.2,-ry*1.2);c.lineTo(rx*1.2,-ry*1.2);c.lineTo(rx*1.2,yl);c.quadraticCurveTo(0,yl+ry*.16,-rx*1.2,yl);c.closePath();
+  c.fillStyle=mix(shade,fur,.62);c.fill();
+ }
+ c.restore();
+ if(type==='Fox'){c.beginPath();c.moveTo(s*rx*.92,-ry*.25);c.lineTo(s*(rx+.34),-ry*.5);c.lineTo(s*rx*.96,-ry*.02);c.closePath();c.fillStyle=ink;c.fill()}
+ c.strokeStyle=ink;c.lineWidth=.075;c.beginPath();c.ellipse(0,0,rx,ry,0,0,TAU);c.stroke();
+ if(cover>.01){c.save();c.beginPath();c.ellipse(0,0,rx,ry,0,0,TAU);c.clip();c.strokeStyle=ink;c.lineWidth=.09;c.beginPath();c.moveTo(-rx,yl);c.quadraticCurveTo(0,yl+ry*.16,rx,yl);c.stroke();c.restore()}
+ c.restore();
+}
+// A continuous torso mesh follows the moving pelvis, lumbar spine, and shoulders.
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,u)=>a.map(v=>v*u),unit=a=>mul(a,1/max(.0001,Math.hypot(...a))),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function stroke3(p,col,width=1,gl=0){let pts=p.map(proj);Q.push([pts.reduce((s,a)=>s+a[2],0)/pts.length+.013,()=>{c.beginPath();pts.forEach(v=>c.lineTo(v[0],v[1]));c.lineCap='round';c.lineWidth=width;c.strokeStyle=col;c.shadowColor=col;c.shadowBlur=gl;c.stroke();c.shadowBlur=0}])}
+function filament(a,b,e,k){let p=[proj(a),proj(b),proj(e)];Q.push([max(...p.map(v=>v[2]))+.02,()=>{let g=c.createLinearGradient(...p[0].slice(0,2),...p[2].slice(0,2));g.addColorStop(0,'#ffffff88');g.addColorStop(.85,P>.1?accent:lit);g.addColorStop(1,'white');c.strokeStyle=g;c.shadowColor=P>.1?accent:lit;c.shadowBlur=3*(F('Whisker light')+P);c.lineWidth=max(.65,K*.009*k);c.beginPath();c.moveTo(p[0][0],p[0][1]);c.quadraticCurveTo(...p[1].slice(0,2),...p[2].slice(0,2));c.stroke();c.shadowBlur=0}])}
+function tube(fn,centers,radii,n=10,colors=null){let previous=null;for(let i=0;i<centers.length;i++){
+ let a=centers[i],dir=unit(sub(centers[min(i+1,centers.length-1)],centers[max(0,i-1)])),ref=abs(dir[0])>.9?[0,0,1]:[1,0,0],b=unit(cross(dir,ref)),e=unit(cross(b,dir)),rad=radii[i],ring=[];
+ for(let j=0;j<n;j++){let q=TAU*j/n;ring.push(fn(...add(a,add(mul(b,sin(q)*rad[1]),mul(e,cos(q)*rad[0])))))}
+ if(previous)for(let j=0;j<n;j++){let k=(j+1)%n;poly([previous[j],previous[k],ring[k],ring[j]],colors?.(i,j)??mix(shade,fur,.56+.39*(.5+.5*sin((j+.3)*TAU/n))))}
+ previous=ring;
+ if(i===0||i===centers.length-1)poly(ring,mix(shade,fur,.74));
+ }}
+function limb(a,b,r1,r2){tube(body,[a,b],[[r1,r1],[r2,r2]],8);ball(body,...a,r1,r1,r1,null,8,5);ball(body,...b,r2,r2,r2,null,8,5);}
+function qcurve(a,b,e,u){return a.map((v,i)=>(1-u)*(1-u)*v+2*u*(1-u)*b[i]+u*u*e[i])}
+const floorY=proj([pos[0],0,pos[1]])[1],floorX=proj([pos[0],0,pos[1]])[0];
+if(wide){
+ for(let i=-4;i<=4;i++)for(let j=-3;j<=3;j++)poly([[i-.5,-.013,j-.5],[i+.5,-.013,j-.5],[i+.5,-.013,j+.5],[i-.5,-.013,j+.5]],(i+j)%2?'#81708b':'#897891');
+ function box(x,y,z,wx,hy,dz,col){let p=[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(([a,b,e])=>[x+a*wx/2,y+b*hy/2,z+e*dz/2]);for(let f of [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]])poly(f.map(i=>p[i]),col)}
+ box(-2.75,.035,-2.2,2.4,.07,1.65,'#9d83af');box(-2.8,.105,-2.2,2,.08,1.22,'#b9a4c7');box(-2.75,.17,-2.55,1.65,.06,.33,'#d9c6dd');
+ box(-3.65,1.35,2.0,.13,2.7,2.45,'#a3d8dc');box(-3.55,.11,2,.83,.2,2.45,'#9a8ba9');for(let z of [1,2.0,3])box(-3.47,1.35,z,.115,2.76,.07,'#d7b6d0');
+ box(-3.1,.33,2.7,.52,.65,.52,'#d1a5ba');for(let a=0;a<8;a++){let ang=a*TAU/8;poly([[-3.1,.6,2.7],[-3.1+.39*sin(ang),1.17,2.7+.39*cos(ang)],[-3.1+.15*sin(ang+.8),.86,2.7+.15*cos(ang+.8)]],a%2?'#8cdec7':'#6cac9c')}
+ ball((...p)=>p,2.6,.20,2.1,.20,.20,.20,'#e0a4ca',9,6);stroke3([[2.6,.17,2.1],[2.97,.03,2.25],[3.24,.04,2.0]],'#f4dfad',2);
+ box(3.38,.28,-2.2,.82,.56,1.15,'#a88db8');box(3.38,.60,-2.2,.88,.16,1.2,'#dec2d8');
+ Q.sort((a,b)=>a[0]-b[0]);Q.forEach(v=>v[1]());Q=[];
+ for(let [name,p] of Object.entries(anchors)){let [x,y]=proj([p[0],0,p[1]]);c.font='12px system-ui';c.textAlign='center';c.fillStyle='#fbecf8';c.shadowColor='#30243c';c.shadowBlur=5;c.fillText(name,x,y+16);c.shadowBlur=0}
+}else{
+ ellipse(floorX,floorY,2.55*K,K*(.22+abs(pitch)), '#eceaff18');ellipse(floorX,floorY,1.83*K,K*(.18+abs(pitch)*.45),'#18162b66');
+}
+wonderFloor();
+ellipse(floorX+P*F('Shadow drift')*K,floorY,(pose.seated?1:1.38)*K/(1+pose.jump*.25),K*(.12+abs(pitch)*.6),'#12102269');
+let {rear,mid,front}=pose;
+const spine=[];for(let i=0;i<=14;i++){let u=i/14;spine.push(qcurve(rear,mid,front,u))}
+tube(body,spine,spine.map((p,i)=>{let u=i/14,profile=.69+.29*sin(PI*u);return [(.43+.29*profile)*F('Body width')*(1+.016*F('Breathing')*sin(clock*2.4)),.51*profile*(1+.028*F('Breathing')*sin(clock*2.4))]}),12);
+ball(body,...rear,.60*F('Body width'),.55,.55,null,12,8);
+ball(body,...front,.59*F('Body width'),.52,.51,null,12,8);
+// Neck is a separate tapered connection that remains attached while the head turns.
+let neckTop=[pose.head[0],pose.head[1]-.59,pose.head[2]-.10],neckMid=blend(front,neckTop,.49);
+tube(body,[front,neckMid,neckTop],[[.49,.46],[.43,.39],[.43,.40]],12);ball(body,...neckTop,.43,.39,.40,null,10,6);
+// Tapered fur collar follows chest angle, with broad layered planes that grow into a longhair ruff.
+let coat=F('Coat length'),ruffLayers=2+Math.round(coat*2.2);
+for(let j=0;j<ruffLayers;j++)for(let i=-2;i<=2;i++){let u=ruffLayers>1?j/(ruffLayers-1):0,x=i*(.205-j*.038),y=front[1]+.24-j*.16,z=front[2]+.41+.035*j-.034*i*i,side=Math.sign(i);tuft(body,x,y,z,i*.058+side*coat*.045,-(.22+.15*F('Chest')+.26*coat*(.55+.45*u)-.045*abs(i)),.05+.025*j,.17+.04*j+.03*coat)}
+// Longhair belly skirt hangs from the lower flanks; the haunch ruff grows with coat length.
+if(coat>.03){
+ for(let i=2;i<=12;i+=2){let u=i/14,p=spine[i],rr=(.43+.29*(.69+.29*sin(PI*u)))*F('Body width');for(let s of [-1,1])tuft(body,p[0]+s*rr*.72,p[1]-rr*.42,p[2]+.05,s*(.07+.10*coat),-(.12+.28*coat),.01-.09*coat,.12+.035*coat)}
+ const haunchN=3+Math.round(coat*3);for(let s of [-1,1])for(let i=0;i<haunchN;i++)tuft(body,s*(.46+.025*coat),rear[1]+.24-i*.115,rear[2]-.15-i*.07,s*(.11+.06*coat),-(.16+.24*coat+.025*i),-(.12+.09*coat),.13+.035*coat);
+}else for(let s of [-1,1])for(let i=0;i<3;i++)tuft(body,s*.48,rear[1]+.12-i*.13,rear[2]-.19-i*.07,s*.11,-.17,-.13,.13);
+const joints=[rear,mid,front,neckTop,pose.head],links=[[0,1],[1,2],[2,3],[3,4]];
+for(let i=0;i<4;i++){
+ let s=i%2?1:-1,fore=i<2,base=fore?front:rear,foot=pose.feet[i],rot=pose.roll[i],a=[s*(fore?.35:.43)*F('Body width'),base[1]-.07,base[2]];
+ let ankle=[foot[0],foot[1]+.18,foot[2]-.035];let b=blend(a,ankle,.48);b[2]+=fore?-.13:.22;b[0]+=s*.035;b[1]+=fore?.012:.055;
+ if(!fore){let hock=blend(b,ankle,.62);hock[2]-=.14;limb(a,b,.28,.175);limb(b,hock,.175,.113);limb(hock,ankle,.113,.12);joints.push(a,b,hock,ankle);let n=joints.length;links.push([n-4,n-3],[n-3,n-2],[n-2,n-1]);if(coat>.03)for(const q of [b,hock])tuft(body,q[0],q[1],q[2]-.02,s*.04,-(.11+.27*coat),-(.08+.11*coat),.1+.035*coat)}
+ else {limb(a,b,.205,.135);limb(b,ankle,.135,.12);joints.push(a,b,ankle);let n=joints.length;links.push([n-3,n-2],[n-2,n-1]);if(coat>.03)for(const q of [b,blend(b,ankle,.55)])tuft(body,q[0],q[1],q[2]-.015,s*.03,-(.10+.25*coat),-(.08+.10*coat),.085+.03*coat)}
+ function paw(x,y,z){let Y=y*cos(rot)-z*sin(rot),Z=y*sin(rot)+z*cos(rot);return body(foot[0]+x,foot[1]+.145+Y,foot[2]+Z+.055)}
+ ball(paw,0,0,.03,.205,.145,.26,null,10,7);
+ // Four smaller pads and one central pink pad on the underside of each paw.
+ ball(paw,0,-.139,-.035,.102,.022,.093,'#e09eaf',8,5);
+ for(let k=0;k<4;k++){let v=(k-1.5)*.074;ball(paw,v,-.133,.124-abs(v)*.24,.034,.020,.052,'#eeabbf',7,4)}
+ for(let j=-2;j<=2;j++)tuft(paw,j*.072,.075,.135-abs(j)*.012,j*.028,-(.085+.11*coat),.11+.10*coat,.06+.022*coat);
+}
+// Continuous tapered plume, rooted well inside the pelvis. Tip-driven phase travels towards the root.
+let tc=[],tr=[],root=[0,rear[1]+.13,rear[2]-.32],T=F('Length'),full=min(1.25,F('Fullness')+coat*.16),wave=F('Wave'),tailLift=pose.tail;
+for(let i=0;i<=24;i++){
+ let u=i/24,q=clock*(.7+F('Speed')*2.2)-(1-u)*5.2,amp=.15*wave*u*u;
+ let x=(pose.seated*.77+.38)*sin(u*PI*.76)*T + amp*sin(q),y=(.14*u+tailLift*1.55*u*u+amp*cos(q))*T,z=(-1.66*u+.64*u*u)*T;
+ if(pose.curl){x=1.15*sin(u*PI*.85);y=-.11+.13*sin(u*PI);z=-1.05*sin(u*PI)+1.35*u;}
+ tc.push(add(root,[x,y,z]));let radius=(.125+.083*sin(PI*u))*(1-u*.88)*(.65+.65*full)+.012;tr.push([radius*(1+.64*sin(PI*u)),radius*(1+.87*sin(PI*u))]);
+}
+tube(body,tc,tr,10);
+for(let i=3;i<24;i+=2){let u=i/24,p=tc[i],d=unit(sub(tc[i+1],tc[i-1])),r=tr[i][0];for(let s of [-1,1])tuft(body,p[0]+s*r*.8,p[1]-.01,p[2],d[0]*.16+s*r*(.43+.22*coat),d[1]*.16-.045-.07*coat,d[2]*.16,.09+.03*coat);if(i%4===1)tuft(body,p[0],p[1]-r*.45,p[2],0,-(.10+.26*coat),d[2]*.12,.10+.035*coat)}
+joints.push(root,...tc.filter((p,i)=>i%6===0));let n=joints.length;for(let i=n-6;i<n-1;i++)links.push([i,i+1]);
+function drawRig(){if(!showRig)return;c.save();c.lineWidth=1.5;c.strokeStyle='#5ef1dc';c.fillStyle='#e5ffeb';for(let [a,b] of links){let p=proj(body(...joints[a])),q=proj(body(...joints[b]));c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}for(let j of joints){let [x,y]=proj(body(...j));ellipse(x,y,3,3,'#e5ffeb')}c.restore()}
+ball(head,0,0,0,1.03,.83,.79,null,16,10);
+// Raised kitty snout: the whole muzzle lifts and reaches forward with the nose.
+let ns=F('Nose size'),nc=S['Nose pink'],kind=S.Nose,dz=F('Snout forward')*.28,ny=-.23+F('Nose lift'),nz=.866+dz,eLift=S['Eye lift']/100*.38;
+ball(head,0,ny+.095,nz-.28,.14*ns,.155*ns,.18*ns,mix(fur,shade,.10),10,6);
+for(let s of [-1,1])ball(head,s*.088*ns,ny-.038,nz-.07,.115*ns,.085*ns,.105*ns,mix(fur,rgb(lit),.12),10,6);
+ball(head,0,ny-.14,nz-.16,.125*ns,.075*ns,.11*ns,mix(fur,shade,.28),10,5);
+for(let s of [-1,1]){
+let a=head(s*.28,.52,.13),b=head(s*.99,.23,.04),tip=head(s*(.94+.04*sin(t*2+s)),.44+.79*F('Ear height'),-.04),back=head(s*.64,.46,-.43);
+poly([a,b,tip],S.Ivory);poly([a,tip,back],'#cec4da');poly([back,tip,b],'#e4dce2');poly([head(s*.47,.55,.23),head(s*.89,.4,.16),head(s*.91,.43+.62*F('Ear height'),.07)],'#f4aabe',0,.055);
+for(let j=0;j<3;j++)tuft(head,s*(.49+j*.127),.51-.058*j,.185,s*(.055+j*.026),.17+.035*j+coat*.22,.03,.073+.03*coat);
+if(coat>.05)tuft(head,s*(.94+.04*sin(t*2+s)),.44+.79*F('Ear height'),-.03,s*.035,.15+.22*coat,.0,.05+.025*coat);
+let brow=[head(s*.23,.255+eLift,.747),head(s*.38,.294+eLift,.752),head(s*.54,.268+eLift,.678)];
+poly([brow[0],brow[1],brow[2],head(s*.39,.263+eLift,.768)],mix(fur,shade,.16),0,.025);
+for(let j=0;j<2;j++)filament(head(s*(.33+j*.115),.30+eLift,.747-j*.064),head(s*(.46+j*.14),.56+eLift,.66),head(s*(.57+j*.17),.73+eLift+j*.045,.52),.72);
+let fluff=F('Cheek fluff');ball(head,s*.724,-.215,.24,.24+.16*fluff,.24+.13*fluff,.34);
+for(let j=0;j<3;j++)tuft(head,s*(.84-j*.076),.094-.157*j,.41,s*(.18+.24*F('Cheeks')+.23*fluff-.043*j),-.125-j*.106,.004,.245);
+if(coat>.03)for(let j=0;j<4;j++){let u=j/3;tuft(head,s*(.79-.045*u),.055-.19*u,.38-.035*u,s*(.22+.36*coat),-(.18+.20*u+.14*coat),-.055-.04*u,.22+.05*coat)}
+let [x,y,z]=proj(head(s*.398*F('Spacing'),.035+eLift,.744)),front=cos(yaw+(wide?heading:0)+turn+s*.48);if(front>.13)Q.push([z+.235,()=>paintEye(x,y,K*H*.185*F('Eye size'),front,max(pose.curl*1.09,0,1-abs(t%6-4)*8,mode===1?1-abs(age-2.55)*3:0),S['Eye shape'],s,P,accent,S.Iris,shade,fur)]);
+for(let j=0;j<4;j++)filament(head(s*.115*ns,ny-.026-j*.036,nz+.01),head(s*.62,ny-j*.095,nz+.10),head(s*(.79+.98*F('Whiskers')),ny+.12-j*.235+P*.09,.69+dz*.45),1);
+
+}
+if(kind==='Triangle')poly([head(-.081*ns,ny+.03,nz-.006),head(.081*ns,ny+.03,nz-.006),head(0,ny-.052*ns,nz+.004)],nc,0,.045);
+else if(kind==='Heart'){for(let s of [-1,1])ball(head,s*.032*ns,ny+.014,nz-.006,.041*ns,.034*ns,.026,nc,8,4);poly([head(-.071*ns,ny+.01,nz+.004),head(.071*ns,ny+.01,nz+.004),head(0,ny-.064*ns,nz+.004)],nc,0,.04)}
+else ball(head,0,ny,nz,(kind==='Oval'?.093:kind==='Tiny dot'?.033:.061)*ns,.039*ns,.034,nc,10,5);
+for(let s of [-1,1]){let pts=[[0,-.046],[0,-.082],[s*.032,-.114],[s*.078,-.113],[s*.103,-.085]].map(([x,y])=>proj(head(x,ny+y,nz-.002)));Q.push([pts[0][2]+.01,()=>{c.beginPath();pts.forEach(([x,y])=>c.lineTo(x,y));c.strokeStyle='#79536a';c.lineWidth=max(1,K*.012);c.stroke()}])}
+
+if(wonder&&wonderName==='Moon Gaze'){let hp=proj(body(pose.head[0],pose.head[1]+.18,pose.head[2]-.16)),hr=K*H*1.28;Q.push([hp[2]-1.25,()=>{c.save();c.strokeStyle=accent;for(let k=0;k<3;k++){let rr=hr*(1.02+.15*k),off=.08*sin(t*.9+k);c.globalAlpha=wonderEnvelope*.2;c.lineWidth=max(3,K*.05);c.beginPath();c.ellipse(hp[0],hp[1],rr*.72,rr,off,0,TAU);c.stroke();c.globalAlpha=wonderEnvelope*.75;c.lineWidth=max(1.2,K*.016);c.beginPath();c.ellipse(hp[0],hp[1],rr*.72,rr,off,0,TAU);c.stroke()}c.restore()}])}
+Q.sort((a,b)=>a[0]-b[0]);
+if(wonder&&(wonderName==='Spirit Run'||wonderName==='Phase Walk')){
+ const p0=proj(body(0,0,0)),p1=proj(body(0,0,wonderName==='Spirit Run'?-.95:-.6)),dx=p1[0]-p0[0],dy=p1[1]-p0[1],gc=wonderName==='Spirit Run'?2:1;
+ for(let gi=gc;gi>=1;gi--){
+  c.save();c.translate(dx*gi*.55,dy*gi*.55-K*.012*gi);c.globalAlpha=wonderEnvelope*(wonderName==='Spirit Run'?.3:.25)*(gc-gi+1)/gc;c.fillStyle=accent;c.strokeStyle=accent;c.lineCap='round';c.lineJoin='round';
+  c.lineWidth=K*H*.34;c.beginPath();spine.forEach((p,i)=>{const q=proj(body(p[0],p[1],p[2]));i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke();
+  c.lineWidth=K*H*.09;for(let i=0;i<4;i++){const f=pose.feet[i],base=i<2?pose.front:pose.rear,a0=proj(body(f[0]*.6,base[1]-.26,base[2])),b0=proj(body(f[0],f[1]+.12,f[2]));c.beginPath();c.moveTo(a0[0],a0[1]);c.lineTo(b0[0],b0[1]);c.stroke()}
+  const hp=proj(body(pose.head[0],pose.head[1],pose.head[2])),rr=K*H*.31;c.beginPath();c.ellipse(hp[0],hp[1],rr*.94,rr,0,0,TAU);c.fill();
+  c.beginPath();for(const s of [-1,1]){const e0=proj(body(pose.head[0]+s*.72*H,pose.head[1]+.48*H,pose.head[2]-.05*H)),e1=proj(body(pose.head[0]+s*.58*H,pose.head[1]+(1.05+.42*F('Ear height'))*H,pose.head[2]-.08*H)),e2=proj(body(pose.head[0]+s*.22*H,pose.head[1]+.55*H,pose.head[2]-.02*H));c.moveTo(e0[0],e0[1]);c.lineTo(e1[0],e1[1]);c.lineTo(e2[0],e2[1]);c.closePath()}c.fill();
+  c.lineWidth=K*H*.11;c.beginPath();tc.forEach((p,i)=>{const q=proj(body(p[0],p[1],p[2]));i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke();
+  c.restore();
+ }
+}
+if(P*F('Double body')>.01&&!wonder){c.save();c.translate(K*P*(mode===3?.35:.14),-K*P*.09);c.globalAlpha=P*F('Double body')*.38;Q.forEach(v=>v[1]());c.restore()}Q.forEach(v=>v[1]());
+if(wonder){
+ const a=wonderEnvelope;
+ if(wonderName==='Moon Gaze'){
+  for(let i=0;i<22;i++){let ang=i*TAU/22+t*(.5+.1*sin(i)),rad=1.05+.35*sin(i*2+t*.8),q=proj([pos[0]+cos(ang)*rad,1.25+(i%7)*.27+.12*sin(t*2+i),pos[1]+sin(ang)*rad]);star(q[0],q[1],K*(.035+.026*(i%3)),accent,a*(.45+.55*sin(i*1.7+t*2.3)**2))}
+ }else if(wonderName==='Spirit Run'){
+  for(let i=0;i<26;i++){let back=.25+i*.11,y=.25+(i%5)*.28+.08*sin(t*5+i),x=sin(i*2.1)*.34,q=proj(body(x,y,-back+sin(t*3+i)*.08));star(q[0],q[1],K*(.02+.035*((i*7)%3)/2),accent,a*(1-i/30)*.95)}
+ }else if(wonderName==='Star Pounce'){
+  let e=ease(wonderT),rad=.25+1.9*e;
+  for(let i=0;i<28;i++){let ang=i*TAU/28+.15*sin(i*2.3),lift=.25+1.45*sin(PI*clamp(wonderT-.05,0,1))*(.45+.55*((i*5)%7)/6),q=proj([pos[0]+cos(ang)*rad*(.65+.35*sin(i*1.9)),lift,pos[1]+sin(ang)*rad*(.65+.35*cos(i*1.3))]);star(q[0],q[1],K*(.035+.04*((i*3)%4)/3),i%3?'#ffe3a3':'#ffffff',(1-wonderT)*(.65+.35*sin(i+t*6)))}
+ }else if(wonderName==='Phase Walk'){
+  for(let i=0;i<18;i++){let back=.35+i*.13,x=sin(i*1.8+t*.9)*.42,y=.3+(i%4)*.32+.12*sin(t*2+i),q=proj(body(x,y,-back));c.save();c.globalAlpha=a*(1-i/22)*.7;c.strokeStyle=accent;c.lineWidth=max(1,K*.009);c.beginPath();c.arc(q[0],q[1],K*(.022+.012*sin(i*2+t*2)),0,TAU);c.stroke();c.restore()}
+ }
+}
+for(let i=0;i<24*F('Motes')&&P>.01;i++){c.globalAlpha=min(1,P*.86);ellipse(cx+K*(1.2+.36*sin(i*37))*cos(i*14+t*.16),cy+K*(1.5-(i*.873+t*.34)%3.4),K*.018,K*.018,accent)}c.globalAlpha=1;drawRig();}
+requestAnimationFrame(draw)
+</script>
