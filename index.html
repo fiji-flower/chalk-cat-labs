@@ -5,40 +5,100 @@
 <title>Chalk's Cat Labs</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { --bg:#171623; --panel:#1c1930; --ink:#f6edf6; --muted:#c3bad6; --mint:#9de1ce; --rose:#f0cce1; --line:#ffffff24; }
+  :root { --ink:#54213f; --muted:#7c4663; --rose:#d9578f; --line:#ffffffc9; --card:#ffffffa8; }
   * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; padding:48px 20px; background:radial-gradient(ellipse at 50% 0%,#393058,#171623 62%); color:var(--ink); font:16px/1.55 system-ui,"Segoe UI",sans-serif; display:grid; place-items:center; }
-  main { width:min(820px,100%); }
-  small { letter-spacing:.16em; color:var(--mint); text-transform:uppercase; }
-  h1 { margin:10px 0 6px; font-weight:600; font-size:clamp(32px,6vw,48px); line-height:1.1; }
-  p.lead { margin:0 0 30px; color:var(--muted); max-width:55ch; }
-  .cards { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
-  a.card { display:flex; flex-direction:column; gap:10px; padding:24px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:inherit; text-decoration:none; transition:border-color .15s, transform .15s; }
-  a.card:hover, a.card:focus-visible { border-color:var(--mint); transform:translateY(-2px); }
-  .tag { font-size:12px; letter-spacing:.14em; color:var(--rose); }
-  .card h2 { margin:0; font-size:22px; line-height:1.2; }
-  .card p { margin:0; color:var(--muted); font-size:15px; }
-  .go { margin-top:auto; padding-top:8px; color:var(--mint); font-weight:600; }
-  footer { margin-top:28px; color:var(--muted); font-size:13px; }
+  html, body { height:100%; }
+  body {
+    margin:0;
+    overflow:hidden;
+    color:var(--ink);
+    font:16px/1.5 system-ui,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(#ffffff59 1.3px, transparent 1.5px) 0 0 / 30px 30px,
+      radial-gradient(ellipse at 50% 38%, #fff1f7 0%, #ffdceb 36%, #ffc6df 72%, #ffb5d5 100%);
+  }
+  #cat {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    z-index:1;
+    pointer-events:none;
+  }
+  .intro {
+    position:fixed;
+    top:clamp(16px, 4vh, 38px);
+    left:16px;
+    right:16px;
+    z-index:3;
+    text-align:center;
+    pointer-events:none;
+  }
+  .intro small { letter-spacing:.16em; color:var(--muted); text-transform:uppercase; font-size:12px; }
+  .intro h1 { margin:6px 0 4px; font-weight:650; font-size:clamp(30px, 5.6vw, 50px); line-height:1.08; letter-spacing:-.01em; }
+  .intro p { margin:0; color:var(--muted); font-size:clamp(14px, 2.2vw, 16px); }
+  .cards {
+    position:fixed;
+    left:50%;
+    bottom:clamp(14px, 3.4vh, 30px);
+    transform:translateX(-50%);
+    z-index:4;
+    width:min(780px, calc(100% - 28px));
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:12px;
+  }
+  a.card {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    padding:14px 18px 13px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--card);
+    color:inherit;
+    text-decoration:none;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    box-shadow:0 8px 24px #c04a8226;
+    transition:background .15s, transform .15s, border-color .15s;
+  }
+  a.card:hover, a.card:focus-visible { background:#ffffffe0; transform:translateY(-2px); border-color:#ffffff; }
+  .tag { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--rose); font-weight:600; }
+  .card h2 { margin:0; font-size:18px; line-height:1.25; }
+  .card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.4; }
+  .go { margin-top:4px; color:var(--rose); font-weight:650; font-size:14px; }
+  @media (max-width:560px) {
+    .intro p { font-size:13px; }
+    a.card { padding:11px 14px; }
+    .card h2 { font-size:16px; }
+    .card p { font-size:12.5px; }
+  }
 </style>
-<main>
+<body>
+<canvas id="cat" aria-hidden="true"></canvas>
+<header class="intro">
   <small>AngelMech · CG–FEL01</small>
   <h1>Chalk's Cat Labs</h1>
-  <p class="lead">Two little browser toys starring Chalk, the longhair cat. Open either one and play. Nothing to install.</p>
-  <div class="cards">
-    <a class="card" href="Chalk-CG-FEL01C.html">
-      <span class="tag">CG–FEL01C</span>
-      <h2>The Art of Being a Longhair Cat</h2>
-      <p>Shape his snout, eyes and coat. Try Moon Gaze, Spirit Run, Star Pounce and Phase Walk, then export or import a design.</p>
-      <span class="go">Open the cat lab →</span>
-    </a>
-    <a class="card" href="Chalk-Walk-Lab.html">
-      <span class="tag">CG–FEL01D · Walk Lab</span>
-      <h2>The Back Leg &amp; Walk Laboratory</h2>
-      <p>Tune his back legs, rump, tail and gait. Preview walking, stairs, hops and the sit-to-stand rise, then export your settings.</p>
-      <span class="go">Open the walk lab →</span>
-    </a>
-  </div>
-  <footer>Made for fun. Both labs run fully in your browser.</footer>
-</main>
+  <p>Move your cursor. He will try to catch it.</p>
+</header>
+<nav class="cards" aria-label="Cat labs">
+  <a class="card" href="Chalk-CG-FEL01C.html">
+    <span class="tag">CG–FEL01C</span>
+    <h2>The Art of Being a Longhair Cat</h2>
+    <p>Shape his snout, eyes and coat. Try Moon Gaze, Spirit Run, Star Pounce and Phase Walk.</p>
+    <span class="go">Open the cat lab →</span>
+  </a>
+  <a class="card" href="Chalk-Walk-Lab.html">
+    <span class="tag">CG–FEL01D · Walk Lab</span>
+    <h2>The Back Leg &amp; Walk Laboratory</h2>
+    <p>Tune his back legs, rump, tail and gait. Preview walking, stairs, hops and sit-to-stand.</p>
+    <span class="go">Open the walk lab →</span>
+  </a>
+</nav>
+<script src="engine.js"></script>
+<script src="chalk.js"></script>
+<script src="chase.js"></script>
+</body>
 </html>
