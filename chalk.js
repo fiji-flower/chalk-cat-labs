@@ -316,7 +316,23 @@ function buildRig(G,rootNode){
     const hs=clamp(hindLabCfg.hole.size/100,.4,2.2);
     const hy=ringLow.y+lerp(.019,.006,rr),t=clamp((hy-ringLow.y)/Math.max(1e-5,ringUp.y-ringLow.y),0,1);
     const hz=lerp(ringLow.z,ringUp.z,t)-lerp(ringLow.rz,ringUp.rz,t)-.006;
-    holeNode=G.group(body,0,hy,hz);holeNode.chalkHole=true;
+    holeNode=G.group(body,0,hy,hz);holeNode.chalkHole=true;holeNode.dynamic=true;
+    // Track the hole's path over the lower rump so it always sits under the tail root: in the
+    // upright sit it is on the back face, and as the body pitches to stand it slides around the
+    // bottom rim onto the rear cap instead of ending up on top of the rump above the tail.
+    const ringBackZ=y=>{
+      const R=bodyRings;let a=R[0],b=R[R.length-1];
+      if(y<=a.y){a=b=R[0];}
+      else if(y>=b.y){a=b=R[R.length-1];}
+      else for(let i=0;i<R.length-1;i++){if(y>=R[i].y&&y<=R[i+1].y){a=R[i];b=R[i+1];break;}}
+      const k=clamp((y-a.y)/Math.max(1e-6,b.y-a.y),0,1);
+      return lerp(a.z,b.z,k)-lerp(a.rz,b.rz,k);
+    };
+    const bot=bodyRings[0],botCap=bot.cap||.008,holeRy=.027*hs;
+    const yWant=ringLow.y-.016*rr-.004,minY=bot.y-botCap+holeRy*.96+.0005;
+    const y0=Math.max(yWant,minY);
+    const z0=ringBackZ(y0),z1=.012;
+    holeNode.track={rings:bodyRings.map(r=>({y:r.y,z:r.z,rz:r.rz})),y0,z0,yBot:bot.y,zBot:bot.z,rzBot:bot.rz,capBot:botCap,z1};
     const N0=10,orx=.022*hs,ory=.027*hs,irx=.0092*hs,iry=.0112*hs;
     const at=(rx,ry,i,z)=>{const a=i*TAU/N0;return [Math.sin(a)*rx,Math.cos(a)*ry,z];};
     for(let i=0;i<N0;i++){
@@ -365,13 +381,18 @@ function buildRig(G,rootNode){
   // ---- Front legs: start inside the chest, run straight down to white paws with toe marks.
   const mkFront=(side,tag)=>{
     const g=G.group(cat);g.dynamic=true;g.chalkPart="leg"+tag;g.chalkOff=[0,0,0];
-    vLoft(g,[
-      {y:.034,rx:.023,rz:.027,z:.000,cap:.010},
+    const fRings=[];
+    // The old game leg carries a short shoulder stub above its pivot to fill the chest corner.
+    // On the articulated rig the front leg swings far during sit-to-stand, so that stub would
+    // poke out through the chest; start the leg at the pivot and let the chest cover its top.
+    if(!chainOn())fRings.push({y:.034,rx:.023,rz:.027,z:.000,cap:.010});
+    fRings.push(
       {y:.000,rx:.028,rz:.032,z:.002},
       {y:-.070,rx:.027,rz:.030,z:.008},
       {y:-.140,rx:.024,rz:.028,z:.012},
       {y:-.176,rx:.024,rz:.028,z:.012,cap:.004}
-    ],8,[0,-.08,.006],PAL.coat,{glow:.12});
+    );
+    vLoft(g,fRings,8,[0,-.08,.006],PAL.coat,{glow:.12});
     vLoft(g,[
       {y:-.198,rx:.030,rz:.042,z:.030,cap:.020},
       {y:-.176,rx:.031,rz:.044,z:.026},
@@ -703,6 +724,31 @@ function fitNeck(){
   }
   const m=at(yH*.5);
   NECKFIT.base=cp(B);NECKFIT.ctrl=cp(P);NECKFIT.mid=m;NECKFIT.tip=at(NECK.len);
+  placeHole();
+}
+// Keep the lab tail hole under the tail root as the body pitches from the upright sit to the
+// standing stance. The hole slides along the lower rump surface and its face stays pointing
+// backward (with a slight downward tilt) in the cat's frame, so it never flips onto the rump top.
+function placeHole(){
+  const h=rig&&rig.hole;if(!h||!h.track)return;
+  const tr=h.track,phi=clamp(rig.body.r[0]||0,0,Math.PI/2),s=clamp(phi/(Math.PI/2),0,1);
+  let y,z;
+  if(s<=.8){
+    y=lerp(tr.y0,tr.yBot,s/.8);
+    const R=tr.rings;let a=R[0],b=R[R.length-1];
+    if(y<=a.y){a=b=R[0];}
+    else if(y>=b.y){a=b=R[R.length-1];}
+    else for(let i=0;i<R.length-1;i++){if(y>=R[i].y&&y<=R[i+1].y){a=R[i];b=R[i+1];break;}}
+    const k=clamp((y-a.y)/Math.max(1e-6,b.y-a.y),0,1);
+    z=lerp(a.z,b.z,k)-lerp(a.rz,b.rz,k);
+  }else{
+    const k=(s-.8)/.2,zBack=tr.zBot-tr.rzBot;
+    z=lerp(zBack,tr.z1,k);
+    const f=1-clamp(Math.abs(z-tr.zBot)/tr.rzBot,0,1);
+    y=tr.yBot-tr.capBot*f;
+  }
+  h.p=[0,y,z];
+  h.r=[-0.22-phi,0,0];
 }
 // ---------------------------------------------------------------------------
 // Leg sockets: every leg is pinned to one point inside the body (a shoulder in the chest or
